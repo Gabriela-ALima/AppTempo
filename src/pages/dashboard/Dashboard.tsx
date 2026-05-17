@@ -2,8 +2,8 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import useClima
-from "../../hooks/useClima";
+import useWebSocket
+from "../../hooks/useWebSocket";
 
 import Header
 from "../../components/header/Header";
@@ -39,11 +39,8 @@ function Dashboard() {
     location.state?.cidade ||
     "Porto Alegre";
 
-  const {
-    clima,
-    erro,
-    carregando,
-  } = useClima(cidade);
+  const clima =
+    useWebSocket();
 
   const dadosClima =
     clima
@@ -52,15 +49,7 @@ function Dashboard() {
         )
       : null;
 
-  if (erro) {
-    return (
-      <div className="carregando">
-        {erro}
-      </div>
-    );
-  }
-
-  if (carregando || !clima) {
+  if (!clima) {
     return (
       <div className="carregando">
 
