@@ -10,7 +10,7 @@ from "../pages/home/Home";
 import Dashboard
 from "../pages/dashboard/Dashboard";
 
-import Register 
+import Register
 from "../pages/register/Register";
 
 import List
@@ -21,6 +21,9 @@ from "../pages/detail/Detail";
 
 import Settings
 from "../pages/settings/Settings";
+
+import ProtectedRoute
+from "./ProtectedRoute";
 
 export function AppRoutes() {
 
@@ -42,22 +45,38 @@ export function AppRoutes() {
 
         <Route
           path="/dashboard"
-          element={<Dashboard />}
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/list"
-          element={<List />}
+          element={
+            <ProtectedRoute>
+              <List />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/detail/:id"
-          element={<Detail />}
+          element={
+            <ProtectedRoute>
+              <Detail />
+            </ProtectedRoute>
+          }
         />
 
         <Route
           path="/settings"
-          element={<Settings />}
+          element={
+            <ProtectedRoute>
+              <Settings />
+            </ProtectedRoute>
+          }
         />
 
       </Routes>

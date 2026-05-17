@@ -66,11 +66,19 @@ function Home() {
 
               evento.preventDefault();
 
-              navigate("/dashboard", {
-                state: {
-                  cidade,
-                },
-              });
+              localStorage.setItem(
+                "usuarioLogado",
+                "true"
+              );
+
+              navigate(
+                "/dashboard",
+                {
+                  state: {
+                    cidade,
+                  },
+                }
+              );
             }}
           >
 
