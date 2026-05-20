@@ -34,6 +34,9 @@ function Home() {
   const [senha, setSenha] =
     useState("");
 
+  const [erro, setErro] =
+    useState("");
+
   return (
 
     <div className="home-container">
@@ -68,21 +71,70 @@ function Home() {
             o dashboard climático.
           </p>
 
+          {
+            erro && (
+              <p className="mensagem-erro">
+                {erro}
+              </p>
+            )
+          }
+
           <form
-            onSubmit={(evento) => {
+            onSubmit={async (evento) => {
 
               evento.preventDefault();
 
-              login();
+              setErro("");
 
-              navigate(
-                "/dashboard",
-                {
-                  state: {
-                    cidade,
-                  },
+              if (
+                !cidade ||
+                !email ||
+                !senha
+              ) {
+
+                setErro(
+                  "Preencha todos os campos"
+                );
+
+                return;
+              }
+
+              try {
+
+                const response =
+                  await fetch(
+                    `https://geocoding-api.open-meteo.com/v1/search?name=${cidade}&count=1`
+                  );
+
+                const dados =
+                  await response.json();
+
+                if (!dados.results) {
+
+                  setErro(
+                    "Cidade não encontrada"
+                  );
+
+                  return;
                 }
-              );
+
+                login();
+
+                navigate(
+                  "/dashboard",
+                  {
+                    state: {
+                      cidade,
+                    },
+                  }
+                );
+
+              } catch {
+
+                setErro(
+                  "Erro ao validar cidade"
+                );
+              }
             }}
           >
 
