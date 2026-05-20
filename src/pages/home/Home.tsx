@@ -11,12 +11,19 @@ import {
   WiDayCloudy,
 } from "react-icons/wi";
 
+import {
+  useAuth,
+} from "../../context/AuthContext";
+
 import "./Home.css";
 
 function Home() {
 
   const navigate =
     useNavigate();
+
+  const { login } =
+    useAuth();
 
   const [cidade, setCidade] =
     useState("");
@@ -66,10 +73,7 @@ function Home() {
 
               evento.preventDefault();
 
-              localStorage.setItem(
-                "usuarioLogado",
-                "true"
-              );
+              login();
 
               navigate(
                 "/dashboard",

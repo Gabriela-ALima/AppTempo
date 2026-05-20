@@ -1,36 +1,35 @@
-import axios
-from "axios";
+import axios from "axios";
 
-export const api =
-  axios.create({
+export const api = axios.create({
+  baseURL: "https://api.open-meteo.com/v1",
+});
 
-    baseURL:
-      "https://geocoding-api.open-meteo.com/v1",
-  });
-
-export async function buscarClima(
+export async function buscarClimaCidade(
   cidade: string
 ) {
 
   const geoResponse =
-    await api.get(
-      `/search?name=${cidade}&count=1&language=pt&format=json`
+    await axios.get(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${cidade}&count=1`
     );
 
   const local =
-    geoResponse.data.results?.[0];
+    geoResponse.data.results[0];
 
-  if (!local) {
+  const latitude =
+    local.latitude;
 
-    throw new Error(
-      "Cidade não encontrada"
+  const longitude =
+    local.longitude;
+
+  const response =
+    await api.get(
+      `/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`
     );
-  }
 
-  const climaResponse =
-  await axios.get(
-    `https://api.open-meteo.com/v1/forecast?latitude=${local.latitude}&longitude=${local.longitude}&current_weather=true&timezone=auto`
-  );
-
-  return climaResponse.data;
+  return {
+    ...response.data,
+    cidade:
+      local.name,
+  };
 }

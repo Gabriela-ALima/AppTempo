@@ -21,36 +21,72 @@ wss.on(
       "Cliente conectado"
     );
 
-    async function enviarClima() {
+    let intervalo;
 
-      try {
+    ws.on(
+      "message",
+      async (mensagem) => {
 
-        const response =
-          await axios.get(
-            "https://api.open-meteo.com/v1/forecast?latitude=-30.03&longitude=-51.23&current_weather=true"
+        const dados =
+          JSON.parse(
+            mensagem
           );
 
-        ws.send(
-          JSON.stringify(
-            response.data
-          )
-        );
+        const cidade =
+          dados.cidade;
 
-      } catch {
+        async function enviarClima() {
 
-        console.log(
-          "Erro ao buscar clima"
-        );
+          try {
+
+            const geoResponse =
+              await axios.get(
+                `https://geocoding-api.open-meteo.com/v1/search?name=${cidade}&count=1`
+              );
+
+            const local =
+              geoResponse.data.results[0];
+
+            const latitude =
+              local.latitude;
+
+            const longitude =
+              local.longitude;
+
+            const climaResponse =
+              await axios.get(
+                `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&timezone=auto`
+              );
+
+            ws.send(
+              JSON.stringify({
+                ...climaResponse.data,
+                cidade:
+                  local.name,
+              })
+            );
+
+          } catch {
+
+            ws.send(
+              JSON.stringify({
+                erro:
+                  "Erro ao buscar clima",
+              })
+            );
+          }
+        }
+
+        enviarClima();
+
+        intervalo =
+          setInterval(
+            enviarClima,
+            5000
+          );
+
       }
-    }
-
-    enviarClima();
-
-    const intervalo =
-      setInterval(
-        enviarClima,
-        5000
-      );
+    );
 
     ws.on(
       "close",

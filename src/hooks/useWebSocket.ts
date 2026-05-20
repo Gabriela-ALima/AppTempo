@@ -7,10 +7,14 @@ import type {
   DadosClima,
 } from "../types/clima";
 
-function useWebSocket() {
+function useWebSocket(
+  cidade: string
+) {
 
   const [clima, setClima] =
-    useState<DadosClima | null>(null);
+    useState<DadosClima | null>(
+      null
+    );
 
   useEffect(() => {
 
@@ -18,6 +22,16 @@ function useWebSocket() {
       new WebSocket(
         "ws://localhost:8080"
       );
+
+    socket.onopen =
+      () => {
+
+        socket.send(
+          JSON.stringify({
+            cidade,
+          })
+        );
+      };
 
     socket.onmessage =
       (evento) => {
@@ -35,7 +49,7 @@ function useWebSocket() {
       socket.close();
     };
 
-  }, []);
+  }, [cidade]);
 
   return clima;
 }

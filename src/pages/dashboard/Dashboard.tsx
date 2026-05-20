@@ -40,17 +40,17 @@ function Dashboard() {
     "Porto Alegre";
 
   const clima =
-    useWebSocket();
+    useWebSocket(
+      cidade
+    );
 
-  const dadosClima =
-    clima
-      ? obterClima(
-          clima.current_weather.weathercode
-        )
-      : null;
+  if (
+    !clima ||
+    clima.erro
+  ) {
 
-  if (!clima) {
     return (
+
       <div className="carregando">
 
         <WiDayCloudy
@@ -65,17 +65,21 @@ function Dashboard() {
     );
   }
 
-  const horario =
-    clima.current_weather.time;
-
-  const data =
-    horario.split("T")[0];
-
-  const hora =
-    horario.split("T")[1];
+  const dadosClima =
+    obterClima(
+      clima.current_weather.weathercode
+    );
 
   const horarioFormatado =
-    `${data} ${hora}`;
+    new Date(
+      clima.current_weather.time
+    ).toLocaleString(
+      "pt-BR",
+      {
+        dateStyle: "short",
+        timeStyle: "short",
+      }
+    );
 
   return (
     <>
@@ -91,22 +95,20 @@ function Dashboard() {
         <div className="cidade-container">
 
           <h2>
-            📍 {cidade}
+            📍 {clima.cidade}
           </h2>
 
           <div className="clima-atual">
 
-            {dadosClima && (
-              <>
-                <dadosClima.icone
-                  className="icone-clima"
-                />
+            <>
+              <dadosClima.icone
+                className="icone-clima"
+              />
 
-                <p>
-                  {dadosClima.descricao}
-                </p>
-              </>
-            )}
+              <p>
+                {dadosClima.descricao}
+              </p>
+            </>
 
           </div>
         </div>

@@ -2,22 +2,29 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import {
+  type ReactNode,
+} from "react";
+
+import {
+  useAuth,
+} from "../context/AuthContext";
+
 interface Props {
 
   children:
-    React.ReactNode;
+    ReactNode;
 }
 
 function ProtectedRoute({
   children,
 }: Props) {
 
-  const usuarioLogado =
-    localStorage.getItem(
-      "usuarioLogado"
-    );
+  const {
+    autenticado,
+  } = useAuth();
 
-  if (!usuarioLogado) {
+  if (!autenticado) {
 
     return (
       <Navigate to="/" />
