@@ -8,7 +8,8 @@ import type {
 } from "../types/clima";
 
 function useWebSocket(
-  cidade: string
+  cidade: string,
+  estado: string
 ) {
 
   const [clima, setClima] =
@@ -29,6 +30,7 @@ function useWebSocket(
         socket.send(
           JSON.stringify({
             cidade,
+            estado,
           })
         );
       };
@@ -49,7 +51,10 @@ function useWebSocket(
       socket.close();
     };
 
-  }, [cidade]);
+  }, [
+    cidade,
+    estado,
+  ]);
 
   return clima;
 }

@@ -37,9 +37,14 @@ function Dashboard() {
     location.state?.cidade ||
     "Porto Alegre";
 
+  const estado =
+    location.state?.estado ||
+    "RS";
+
   const clima =
     useWebSocket(
-      cidade
+      cidade,
+      estado
     );
 
   if (
@@ -113,7 +118,7 @@ function Dashboard() {
         <div className="cidade-container">
 
           <h2>
-            📍 {clima.cidade}
+            📍 {clima.cidade} - {estado}
           </h2>
 
           <div className="clima-atual">

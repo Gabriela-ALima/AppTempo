@@ -13,7 +13,7 @@ function Header() {
       </h1>
 
       <Link
-        to="/login"
+        to="/"
         className="botao-login"
       >
         Voltar para Login

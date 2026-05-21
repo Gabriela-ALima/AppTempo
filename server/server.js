@@ -35,6 +35,9 @@ wss.on(
         const cidade =
           dados.cidade;
 
+        const estado =
+          dados.estado;
+
         async function enviarClima() {
 
           try {
@@ -46,6 +49,18 @@ wss.on(
 
             const local =
               geoResponse.data.results[0];
+
+            if (!local) {
+
+              ws.send(
+                JSON.stringify({
+                  erro:
+                    "Cidade não encontrada",
+                })
+              );
+
+              return;
+            }
 
             const latitude =
               local.latitude;
@@ -63,6 +78,7 @@ wss.on(
                 ...climaResponse.data,
                 cidade:
                   local.name,
+                estado,
               })
             );
 

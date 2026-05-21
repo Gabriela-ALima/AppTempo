@@ -28,6 +28,9 @@ function Home() {
   const [cidade, setCidade] =
     useState("");
 
+  const [estado, setEstado] =
+    useState("");
+
   const [email, setEmail] =
     useState("");
 
@@ -88,6 +91,7 @@ function Home() {
 
               if (
                 !cidade ||
+                !estado ||
                 !email ||
                 !senha
               ) {
@@ -125,6 +129,7 @@ function Home() {
                   {
                     state: {
                       cidade,
+                      estado,
                     },
                   }
                 );
@@ -144,6 +149,17 @@ function Home() {
               value={cidade}
               onChange={(evento) =>
                 setCidade(
+                  evento.target.value
+                )
+              }
+            />
+
+            <input
+              type="text"
+              placeholder="Digite o estado (RS)"
+              value={estado}
+              onChange={(evento) =>
+                setEstado(
                   evento.target.value
                 )
               }
