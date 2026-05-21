@@ -1,8 +1,6 @@
 export interface DadosClima {
 
-  cidade?: string;
-
-  erro?: string;
+  cidade: string;
 
   current_weather: {
 
@@ -13,5 +11,21 @@ export interface DadosClima {
     weathercode: number;
 
     time: string;
+  };
+
+  hourly: {
+
+    relative_humidity_2m: number[];
+  };
+
+  daily: {
+
+    time: string[];
+
+    weathercode: number[];
+
+    temperature_2m_max: number[];
+
+    temperature_2m_min: number[];
   };
 }

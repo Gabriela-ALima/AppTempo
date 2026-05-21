@@ -13,16 +13,14 @@ from "../../components/footer/Footer";
 
 import {
   FaTemperatureHigh,
+  FaTint,
 } from "react-icons/fa";
 
 import {
   WiStrongWind,
   WiDayCloudy,
+  WiRain,
 } from "react-icons/wi";
-
-import {
-  MdAccessTime,
-} from "react-icons/md";
 
 import {
   obterClima,
@@ -46,7 +44,8 @@ function Dashboard() {
 
   if (
     !clima ||
-    clima.erro
+    !clima.current_weather ||
+    !clima.daily
   ) {
 
     return (
@@ -70,15 +69,34 @@ function Dashboard() {
       clima.current_weather.weathercode
     );
 
-  const horarioFormatado =
-    new Date(
-      clima.current_weather.time
-    ).toLocaleString(
-      "pt-BR",
-      {
-        dateStyle: "short",
-        timeStyle: "short",
-      }
+  const hoje =
+    new Date()
+      .toISOString()
+      .split("T")[0];
+
+  const indiceHoje =
+    clima.daily.time.findIndex(
+      (dia) => dia === hoje
+    );
+
+  const diasFiltrados =
+    clima.daily.time.slice(
+      indiceHoje
+    );
+
+  const maximasFiltradas =
+    clima.daily.temperature_2m_max.slice(
+      indiceHoje
+    );
+
+  const minimasFiltradas =
+    clima.daily.temperature_2m_min.slice(
+      indiceHoje
+    );
+
+  const weathercodesFiltrados =
+    clima.daily.weathercode.slice(
+      indiceHoje
     );
 
   return (
@@ -100,17 +118,16 @@ function Dashboard() {
 
           <div className="clima-atual">
 
-            <>
-              <dadosClima.icone
-                className="icone-clima"
-              />
+            <dadosClima.icone
+              className="icone-clima"
+            />
 
-              <p>
-                {dadosClima.descricao}
-              </p>
-            </>
+            <p>
+              {dadosClima.descricao}
+            </p>
 
           </div>
+
         </div>
 
         <div className="cards-container">
@@ -126,7 +143,9 @@ function Dashboard() {
             </h2>
 
             <p className="info-clima">
-              {clima.current_weather.temperature}°C
+              {
+                clima.current_weather.temperature
+              }°C
             </p>
 
           </div>
@@ -142,24 +161,135 @@ function Dashboard() {
             </h2>
 
             <p className="info-clima">
-              {clima.current_weather.windspeed} km/h
+              {
+                clima.current_weather.windspeed
+              } km/h
             </p>
 
           </div>
 
           <div className="clima-card">
 
-            <MdAccessTime
+            <WiRain
               className="icone"
             />
 
             <h2>
-              Horário
+              Chuva
             </h2>
 
             <p className="info-clima">
-              {horarioFormatado}
+
+              {
+                clima.current_weather.weathercode >= 51
+                  ? "Alta"
+                  : "Baixa"
+              }
+
             </p>
+
+          </div>
+
+          <div className="clima-card">
+
+            <FaTint
+              className="icone"
+            />
+
+            <h2>
+              Umidade
+            </h2>
+
+            <p className="info-clima">
+
+              {
+                clima.hourly
+                  ?.relative_humidity_2m?.[0]
+                  ?? "--"
+              }%
+
+            </p>
+
+          </div>
+
+        </div>
+
+        <div className="previsao-semanal">
+
+          <h2>
+            Previsão da Semana
+          </h2>
+
+          <div className="semana-container">
+
+            {
+              diasFiltrados.map(
+                (
+                  dia,
+                  index
+                ) => {
+
+                  const dadosDia =
+                    obterClima(
+                      weathercodesFiltrados[index]
+                    );
+
+                  return (
+
+                    <div
+                      className="dia-card"
+                      key={dia}
+                    >
+
+                      <h3>
+
+                        {
+                          new Date(dia)
+                            .toLocaleDateString(
+                              "pt-BR",
+                              {
+                                weekday: "short",
+                              }
+                            )
+                        }
+
+                      </h3>
+
+                      <dadosDia.icone
+                        className="icone-dia"
+                      />
+
+                      <p className="descricao-dia">
+
+                        {
+                          dadosDia.descricao
+                        }
+
+                      </p>
+
+                      <p>
+
+                        Máx:
+                        {
+                          maximasFiltradas[index]
+                        }°C
+
+                      </p>
+
+                      <p>
+
+                        Mín:
+                        {
+                          minimasFiltradas[index]
+                        }°C
+
+                      </p>
+
+                    </div>
+                  );
+                }
+              )
+            }
 
           </div>
 

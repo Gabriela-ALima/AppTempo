@@ -1,4 +1,5 @@
 .dashboard-container {
+
   min-height: calc(100vh - 140px);
 
   background: linear-gradient(
@@ -12,11 +13,14 @@
   color: #1e293b;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
 }
 
 .dashboard-title {
+
   font-size: 38px;
 
   margin-bottom: 40px;
@@ -27,38 +31,41 @@
 }
 
 .cidade-container {
+
   text-align: center;
 
-  margin-bottom: 32px;
+  margin-bottom: 40px;
 }
 
 .cidade-container h2 {
-  font-size: 28px;
-}
 
-.cidade-container p {
-  font-size: 22px;
-
-  margin-top: 8px;
+  font-size: 32px;
 }
 
 .clima-atual {
+
   display: flex;
 
   align-items: center;
 
   justify-content: center;
 
-  gap: 10px;
+  gap: 12px;
 
-  margin-top: 10px;
+  margin-top: 16px;
+
+  font-size: 24px;
 }
 
 .icone-clima {
-  font-size: 42px;
+
+  font-size: 64px;
+
+  color: #2563eb;
 }
 
 .cards-container {
+
   display: flex;
 
   gap: 24px;
@@ -66,18 +73,22 @@
   flex-wrap: wrap;
 
   justify-content: center;
+
+  margin-bottom: 60px;
 }
 
 .clima-card {
+
   background: white;
 
   border-radius: 20px;
 
   padding: 30px;
 
-  width: 250px;
+  width: 260px;
 
   display: flex;
+
   flex-direction: column;
 
   align-items: center;
@@ -86,78 +97,220 @@
 
   gap: 16px;
 
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  box-shadow:
+    0 10px 25px
+    rgba(0,0,0,0.1);
 
   transition: 0.3s;
 }
 
 .clima-card:hover {
+
   transform: translateY(-5px);
 }
 
 .icone {
+
   font-size: 48px;
+
+  color: #2563eb;
 }
 
 .clima-card h2 {
-  font-size: 24px;
+
+  font-size: 26px;
 }
 
 .info-clima {
-  font-size: 24px;
+
+  font-size: 28px;
 
   font-weight: bold;
+}
+
+.temperatura-extra {
+
+  font-size: 18px;
+
+  color: #475569;
+}
+
+.previsao-semanal {
 
   width: 100%;
+
+  max-width: 1400px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+.previsao-semanal h2 {
+
+  font-size: 36px;
+
+  margin-bottom: 32px;
 
   text-align: center;
 }
 
-.carregando {
-  height: 100vh;
+.semana-container {
 
   display: flex;
 
   justify-content: center;
+
+  gap: 20px;
+
+  flex-wrap: nowrap;
+
+  overflow-x: auto;
+
+  width: 100%;
+
+  padding: 10px 20px;
+}
+
+.semana-container::-webkit-scrollbar {
+
+  display: none;
+}
+
+.dia-card {
+
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  width: 160px;
+
+  display: flex;
+
+  flex-direction: column;
+
   align-items: center;
 
+  gap: 14px;
+
+  box-shadow:
+    0 10px 25px
+    rgba(0,0,0,0.1);
+
+  transition: 0.3s;
+
+  flex-shrink: 0;
+}
+
+.dia-card:hover {
+
+  transform: translateY(-5px);
+}
+
+.dia-card h3 {
+
   font-size: 28px;
+
+  color: #2563eb;
+
+  text-transform: capitalize;
+}
+
+.dia-card p {
+
+  font-size: 22px;
+}
+
+.icone-dia {
+
+  font-size: 52px;
+
+  color: #2563eb;
+
+  margin: 10px 0;
+}
+
+.descricao-dia {
+
+  font-size: 18px;
+
+  text-transform: capitalize;
+
+  text-align: center;
+
+  min-height: 45px;
+}
+
+.carregando {
+
+  height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 20px;
+
+  font-size: 28px;
+}
+
+.icone-loading {
+
+  font-size: 80px;
+
+  animation:
+    girar 2s linear infinite;
+}
+
+@keyframes girar {
+
+  from {
+
+    transform: rotate(0deg);
+  }
+
+  to {
+
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 768px) {
 
   .dashboard-title {
+
     font-size: 28px;
   }
 
   .cards-container {
+
     flex-direction: column;
 
     align-items: center;
   }
 
   .clima-card {
+
     width: 100%;
 
     max-width: 320px;
   }
 
-}
+  .dia-card {
 
-.icone-loading {
-  font-size: 80px;
-
-  animation: girar 2s linear infinite;
-}
-
-@keyframes girar {
-
-  from {
-    transform: rotate(0deg);
+    width: 140px;
   }
 
-  to {
-    transform: rotate(360deg);
-  }
+  .semana-container {
 
+    justify-content: flex-start;
+  }
 }
