@@ -75,13 +75,36 @@ function Dashboard() {
     );
 
   const hoje =
-    new Date()
-      .toISOString()
-      .split("T")[0];
+    new Date();
+
+  hoje.setHours(
+    0,
+    0,
+    0,
+    0
+  );
 
   const indiceHoje =
     clima.daily.time.findIndex(
-      (dia) => dia === hoje
+      (dia) => {
+
+        const dataDia =
+          new Date(
+            `${dia}T00:00:00`
+          );
+
+        dataDia.setHours(
+          0,
+          0,
+          0,
+          0
+        );
+
+        return (
+          dataDia.getTime() ===
+          hoje.getTime()
+        );
+      }
     );
 
   const diasFiltrados =
@@ -105,6 +128,7 @@ function Dashboard() {
     );
 
   return (
+
     <>
 
       <Header />
@@ -148,9 +172,11 @@ function Dashboard() {
             </h2>
 
             <p className="info-clima">
+
               {
                 clima.current_weather.temperature
               }°C
+
             </p>
 
           </div>
@@ -166,9 +192,11 @@ function Dashboard() {
             </h2>
 
             <p className="info-clima">
+
               {
                 clima.current_weather.windspeed
               } km/h
+
             </p>
 
           </div>

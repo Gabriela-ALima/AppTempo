@@ -1,9 +1,16 @@
-import { Link }
-from "react-router-dom";
+import {
+  Link,
+} from "react-router-dom";
 
 import {
   WiDaySunny,
 } from "react-icons/wi";
+
+import Header
+from "../../components/header/Header";
+
+import Footer
+from "../../components/footer/Footer";
 
 import "./Register.css";
 
@@ -11,65 +18,71 @@ function Register() {
 
   return (
 
-    <div className="register-container">
+    <>
 
-      <div className="register-imagem">
+      <Header />
 
-        <WiDaySunny
-          className="icone-register"
-        />
+      <div className="register-container">
 
-        <h1>
-          AppTempo
-        </h1>
+        <div className="register-imagem">
 
-        <p>
-          Crie sua conta para acessar
-          previsões climáticas.
-        </p>
+          <WiDaySunny
+            className="icone-register"
+          />
 
-      </div>
+          <h1>
+            AppTempo
+          </h1>
 
-      <div className="register-formulario">
+          <p>
+            Crie sua conta para acessar
+            previsões climáticas.
+          </p>
 
-        <div className="register-card">
+        </div>
 
-          <h2>
-            Criar Conta
-          </h2>
+        <div className="register-formulario">
 
-          <form>
+          <div className="register-card">
 
-            <input
-              type="text"
-              placeholder="Digite seu nome"
-            />
+            <h2>
+              Criar Conta
+            </h2>
 
-            <input
-              type="email"
-              placeholder="Digite seu email"
-            />
+            <form>
 
-            <input
-              type="password"
-              placeholder="Digite sua senha"
-            />
+              <input
+                type="text"
+                placeholder="Digite seu nome"
+              />
 
-            <button type="submit">
-              Cadastrar
-            </button>
+              <input
+                type="email"
+                placeholder="Digite seu email"
+              />
 
-          </form>
+              <input
+                type="password"
+                placeholder="Digite sua senha"
+              />
 
-          <div className="voltar-login">
+              <button type="submit">
+                Cadastrar
+              </button>
 
-            <p>
-              Já possui conta?
-            </p>
+            </form>
 
-            <Link to="/">
-              Voltar para login
-            </Link>
+            <div className="voltar-login">
+
+              <p>
+                Já possui conta?
+              </p>
+
+              <Link to="/">
+                Voltar para login
+              </Link>
+
+            </div>
 
           </div>
 
@@ -77,7 +90,9 @@ function Register() {
 
       </div>
 
-    </div>
+      <Footer />
+
+    </>
   );
 }
 

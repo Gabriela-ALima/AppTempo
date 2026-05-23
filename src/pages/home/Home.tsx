@@ -14,6 +14,12 @@ import {
 import useAuth
 from "../../hooks/useAuth";
 
+import Header
+from "../../components/header/Header";
+
+import Footer
+from "../../components/footer/Footer";
+
 import "./Home.css";
 
 function Home() {
@@ -41,166 +47,182 @@ function Home() {
 
   return (
 
-    <div className="home-container">
+    <>
 
-      <div className="home-imagem">
+      <Header />
 
-        <WiDayCloudy
-          className="icone-clima-home"
-        />
+      <div className="home-container">
 
-        <h1>
-          AppTempo
-        </h1>
+        <div className="home-imagem">
 
-        <p>
-          Acompanhe o clima da sua cidade
-          em tempo real.
-        </p>
+          <WiDayCloudy
+            className="icone-clima-home"
+          />
 
-      </div>
+          <h1>
+            AppTempo
+          </h1>
 
-      <div className="home-formulario">
-
-        <div className="formulario-card">
-
-          <h2>
-            Entrar
-          </h2>
-
-          <p className="subtitulo">
-            Faça login para acessar
-            o dashboard climático.
+          <p>
+            Acompanhe o clima da sua cidade
+            em tempo real.
           </p>
 
-          {
-            erro && (
-              <p className="mensagem-erro">
-                {erro}
-              </p>
-            )
-          }
+        </div>
 
-          <form
-            onSubmit={async (evento) => {
+        <div className="home-formulario">
 
-              evento.preventDefault();
+          <div className="formulario-card">
 
-              setErro("");
+            <h2>
+              Entrar
+            </h2>
 
-              if (
-                !cidade ||
-                !estado ||
-                !email ||
-                !senha
-              ) {
+            <p className="subtitulo">
+              Faça login para acessar
+              o dashboard climático.
+            </p>
 
-                setErro(
-                  "Preencha todos os campos"
-                );
+            {
+              erro && (
+                <p className="mensagem-erro">
+                  {erro}
+                </p>
+              )
+            }
 
-                return;
-              }
+            <form
+              onSubmit={async (evento) => {
 
-              try {
+                evento.preventDefault();
 
-                const response =
-                  await fetch(
-                    `https://geocoding-api.open-meteo.com/v1/search?name=${cidade}&count=1`
-                  );
+                setErro("");
 
-                const dados =
-                  await response.json();
-
-                if (!dados.results) {
+                if (
+                  !cidade ||
+                  !estado ||
+                  !email ||
+                  !senha
+                ) {
 
                   setErro(
-                    "Cidade não encontrada"
+                    "Preencha todos os campos"
                   );
 
                   return;
                 }
 
-                login();
+                try {
 
-                navigate(
-                  "/dashboard",
-                  {
-                    state: {
-                      cidade,
-                      estado,
-                    },
+                  const response =
+                    await fetch(
+                      `https://geocoding-api.open-meteo.com/v1/search?name=${cidade}&count=1`
+                    );
+
+                  const dados =
+                    await response.json();
+
+                  if (!dados.results) {
+
+                    setErro(
+                      "Cidade não encontrada"
+                    );
+
+                    return;
                   }
-                );
 
-              } catch {
+                  login();
 
-                setErro(
-                  "Erro ao validar cidade"
-                );
-              }
-            }}
-          >
+                  localStorage.setItem(
+                    "cidade",
+                    cidade
+                  );
 
-            <input
-              type="text"
-              placeholder="Digite sua cidade"
-              value={cidade}
-              onChange={(evento) =>
-                setCidade(
-                  evento.target.value
-                )
-              }
-            />
+                  localStorage.setItem(
+                    "estado",
+                    estado
+                  );
 
-            <input
-              type="text"
-              placeholder="Digite o estado (RS)"
-              value={estado}
-              onChange={(evento) =>
-                setEstado(
-                  evento.target.value
-                )
-              }
-            />
+                  navigate(
+                    "/dashboard",
+                    {
+                      state: {
+                        cidade,
+                        estado,
+                      },
+                    }
+                  );
 
-            <input
-              type="email"
-              placeholder="Digite seu email"
-              value={email}
-              onChange={(evento) =>
-                setEmail(
-                  evento.target.value
-                )
-              }
-            />
+                } catch {
 
-            <input
-              type="password"
-              placeholder="Digite sua senha"
-              value={senha}
-              onChange={(evento) =>
-                setSenha(
-                  evento.target.value
-                )
-              }
-            />
+                  setErro(
+                    "Erro ao validar cidade"
+                  );
+                }
+              }}
+            >
 
-            <button type="submit">
-              Entrar
-            </button>
+              <input
+                type="text"
+                placeholder="Digite sua cidade"
+                value={cidade}
+                onChange={(evento) =>
+                  setCidade(
+                    evento.target.value
+                  )
+                }
+              />
 
-          </form>
+              <input
+                type="text"
+                placeholder="Digite o estado (RS)"
+                value={estado}
+                onChange={(evento) =>
+                  setEstado(
+                    evento.target.value
+                  )
+                }
+              />
 
-          <div className="cadastro-link">
+              <input
+                type="email"
+                placeholder="Digite seu email"
+                value={email}
+                onChange={(evento) =>
+                  setEmail(
+                    evento.target.value
+                  )
+                }
+              />
 
-            <p>
-              Ainda não possui conta?
-            </p>
+              <input
+                type="password"
+                placeholder="Digite sua senha"
+                value={senha}
+                onChange={(evento) =>
+                  setSenha(
+                    evento.target.value
+                  )
+                }
+              />
 
-            <Link to="/register">
-              Criar conta
-            </Link>
+              <button type="submit">
+                Entrar
+              </button>
+
+            </form>
+
+            <div className="cadastro-link">
+
+              <p>
+                Ainda não possui conta?
+              </p>
+
+              <Link to="/register">
+                Criar conta
+              </Link>
+
+            </div>
 
           </div>
 
@@ -208,7 +230,9 @@ function Home() {
 
       </div>
 
-    </div>
+      <Footer />
+
+    </>
   );
 }
 

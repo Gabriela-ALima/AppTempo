@@ -27,6 +27,10 @@ function useWebSocket(
     socket.onopen =
       () => {
 
+        console.log(
+          "WebSocket conectado"
+        );
+
         socket.send(
           JSON.stringify({
             cidade,
@@ -46,15 +50,35 @@ function useWebSocket(
         setClima(dados);
       };
 
+    socket.onerror =
+      (erro) => {
+
+        console.error(
+          "Erro WebSocket:",
+          erro
+        );
+      };
+
+    socket.onclose =
+      () => {
+
+        console.log(
+          "WebSocket desconectado"
+        );
+      };
+
     return () => {
 
-      socket.close();
+      if (
+        socket.readyState ===
+        WebSocket.OPEN
+      ) {
+
+        socket.close();
+      }
     };
 
-  }, [
-    cidade,
-    estado,
-  ]);
+  }, [cidade, estado]);
 
   return clima;
 }
