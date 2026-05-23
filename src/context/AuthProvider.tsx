@@ -1,28 +1,19 @@
 import {
-  createContext,
-  useContext,
   useState,
 } from "react";
 
-interface AuthContextData {
+import type {
+  ReactNode,
+} from "react";
 
-  autenticado: boolean;
-
-  login: () => void;
-
-  logout: () => void;
-}
+import {
+  AuthContext,
+} from "./AuthContext";
 
 interface Props {
 
-  children:
-    React.ReactNode;
+  children: ReactNode;
 }
-
-const AuthContext =
-  createContext(
-    {} as AuthContextData
-  );
 
 function AuthProvider({
   children,
@@ -70,14 +61,4 @@ function AuthProvider({
   );
 }
 
-function useAuth() {
-
-  return useContext(
-    AuthContext
-  );
-}
-
-export {
-  AuthProvider,
-  useAuth,
-};
+export default AuthProvider;

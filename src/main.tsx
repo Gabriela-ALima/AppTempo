@@ -8,9 +8,8 @@ import "./index.css";
 import App
 from "./App.tsx";
 
-import {
-  AuthProvider,
-} from "./context/AuthContext";
+import AuthProvider
+from "./context/AuthProvider";
 
 createRoot(
   document.getElementById("root")!
