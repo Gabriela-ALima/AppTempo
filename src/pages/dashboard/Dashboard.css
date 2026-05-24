@@ -17,6 +17,8 @@
   flex-direction: column;
 
   align-items: center;
+
+  transition: 0.3s;
 }
 
 .dashboard-title {
@@ -313,4 +315,49 @@
 
     justify-content: flex-start;
   }
+}
+
+/* DARK MODE */
+
+body.dark .dashboard-container {
+
+  background: linear-gradient(
+    to bottom,
+    #0f172a,
+    #1e293b
+  );
+
+  color: white;
+}
+
+body.dark .clima-card,
+body.dark .dia-card {
+
+  background: rgba(15,23,42,0.95);
+
+  color: white;
+
+  box-shadow:
+    0 10px 25px
+    rgba(0,0,0,0.4);
+}
+
+body.dark .dashboard-title,
+body.dark .previsao-semanal h2,
+body.dark .cidade-container h2 {
+
+  color: white;
+}
+
+body.dark .descricao-dia,
+body.dark .temperatura-extra {
+
+  color: #cbd5e1;
+}
+
+body.dark .icone,
+body.dark .icone-dia,
+body.dark .icone-clima {
+
+  color: #60a5fa;
 }

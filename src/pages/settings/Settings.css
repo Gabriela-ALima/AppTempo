@@ -1,0 +1,193 @@
+.settings-container {
+
+  min-height: calc(100vh - 140px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: linear-gradient(
+    to bottom,
+    #87ceeb,
+    #dff6ff
+  );
+
+  padding: 40px;
+
+  transition: 0.3s;
+}
+
+.settings-card {
+
+  width: 100%;
+
+  max-width: 500px;
+
+  background: rgba(255,255,255,0.95);
+
+  backdrop-filter: blur(10px);
+
+  border-radius: 28px;
+
+  padding: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+
+  box-shadow:
+    0 15px 40px
+    rgba(0,0,0,0.12);
+}
+
+.settings-card h1 {
+
+  text-align: center;
+
+  color: #2563eb;
+
+  font-size: 36px;
+
+  margin-bottom: 10px;
+}
+
+.settings-card p {
+
+  text-align: center;
+
+  color: #475569;
+
+  margin-bottom: 10px;
+}
+
+.settings-card label {
+
+  font-weight: bold;
+
+  color: #1e293b;
+
+  margin-top: 10px;
+}
+
+.settings-card input,
+.settings-card select {
+
+  padding: 15px;
+
+  border-radius: 14px;
+
+  border: 1px solid #cbd5e1;
+
+  font-size: 16px;
+
+  outline: none;
+
+  transition: 0.3s;
+
+  background: white;
+}
+
+.settings-card input:focus,
+.settings-card select:focus {
+
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(37,99,235,0.15);
+}
+
+.settings-card button {
+
+  margin-top: 20px;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.settings-card button:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 20px
+    rgba(37,99,235,0.3);
+}
+
+.mensagem-sucesso {
+
+  text-align: center;
+
+  color: #16a34a;
+
+  font-weight: bold;
+
+  margin-top: 10px;
+}
+
+body.dark {
+
+  background: #0f172a;
+
+  color: white;
+}
+
+body.dark .settings-container {
+
+  background: linear-gradient(
+    to bottom,
+    #0f172a,
+    #1e293b
+  );
+}
+
+body.dark .settings-card {
+
+  background: rgba(15,23,42,0.95);
+
+  color: white;
+}
+
+body.dark .settings-card h1,
+body.dark .settings-card label {
+
+  color: white;
+}
+
+body.dark .settings-card p {
+
+  color: #cbd5e1;
+}
+
+body.dark .settings-card input,
+body.dark .settings-card select {
+
+  background: #1e293b;
+
+  border: 1px solid #334155;
+
+  color: white;
+}

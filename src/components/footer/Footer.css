@@ -1,4 +1,5 @@
 .footer {
+
   width: 100%;
 
   background: #dbeeff;
@@ -12,4 +13,16 @@
   border-top: 1px solid #c7e4ff;
 
   font-weight: bold;
+
+  transition: 0.3s;
+}
+
+body.dark .footer {
+
+  background: #0f172a;
+
+  color: white;
+
+  border-top:
+    1px solid #1e293b;
 }
