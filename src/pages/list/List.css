@@ -1,0 +1,163 @@
+.list-container {
+
+  min-height: calc(100vh - 140px);
+
+  background: linear-gradient(
+    to bottom,
+    #87ceeb,
+    #dff6ff
+  );
+
+  padding: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  transition: 0.3s;
+}
+
+.list-container h1 {
+
+  font-size: 42px;
+
+  margin-bottom: 40px;
+
+  color: #1e293b;
+}
+
+.list-cards {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 24px;
+
+  justify-content: center;
+}
+
+.cidade-card {
+
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 20px;
+
+  width: 280px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 16px;
+
+  box-shadow:
+    0 10px 25px
+    rgba(0,0,0,0.1);
+
+  transition: 0.3s;
+}
+
+.cidade-card:hover {
+
+  transform: translateY(-5px);
+}
+
+.cidade-card h2 {
+
+  color: #2563eb;
+
+  font-size: 28px;
+}
+
+.cidade-card p {
+
+  font-size: 20px;
+
+  color: #475569;
+}
+
+.card-botoes {
+
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 10px;
+}
+
+.card-botoes a,
+.card-botoes button {
+
+  padding: 10px 16px;
+
+  border-radius: 12px;
+
+  border: none;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.card-botoes a {
+
+  background: #2563eb;
+
+  color: white;
+}
+
+.card-botoes a:hover {
+
+  background: #1d4ed8;
+}
+
+.card-botoes button {
+
+  background: #ef4444;
+
+  color: white;
+}
+
+.card-botoes button:hover {
+
+  background: #dc2626;
+}
+
+/* DARK MODE */
+
+body.dark .list-container {
+
+  background: linear-gradient(
+    to bottom,
+    #0f172a,
+    #1e293b
+  );
+}
+
+body.dark .list-container h1 {
+
+  color: white;
+}
+
+body.dark .cidade-card {
+
+  background: rgba(15,23,42,0.95);
+
+  color: white;
+}
+
+body.dark .cidade-card p {
+
+  color: #cbd5e1;
+}

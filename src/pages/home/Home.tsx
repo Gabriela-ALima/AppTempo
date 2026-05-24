@@ -22,6 +22,13 @@ from "../../components/footer/Footer";
 
 import "./Home.css";
 
+interface Cidade {
+
+  cidade: string;
+
+  estado: string;
+}
+
 function Home() {
 
   const navigate =
@@ -142,6 +149,39 @@ function Home() {
                     "estado",
                     estado
                   );
+
+                  const historico: Cidade[] =
+                    JSON.parse(
+                      localStorage.getItem(
+                        "historicoCidades"
+                      ) || "[]"
+                    );
+
+                  const novaCidade = {
+                    cidade,
+                    estado,
+                  };
+
+                  const existe =
+                    historico.some(
+                      (item) =>
+                        item.cidade === cidade &&
+                        item.estado === estado
+                    );
+
+                  if (!existe) {
+
+                    historico.push(
+                      novaCidade
+                    );
+
+                    localStorage.setItem(
+                      "historicoCidades",
+                      JSON.stringify(
+                        historico
+                      )
+                    );
+                  }
 
                   navigate(
                     "/dashboard",
