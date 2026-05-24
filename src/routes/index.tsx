@@ -62,7 +62,7 @@ export function AppRoutes() {
         />
 
         <Route
-          path="/detail/id"
+          path="/detail"
           element={
             <ProtectedRoute>
               <Detail />

@@ -51,13 +51,6 @@ function Header() {
           List
         </Link>
 
-        <Link
-          to="/detail"
-          className="nav-botao"
-        >
-          Detail
-        </Link>
-
       </nav>
 
     </header>

@@ -1,0 +1,203 @@
+.detail-container {
+
+  min-height: calc(100vh - 140px);
+
+  background: linear-gradient(
+    to bottom,
+    #87ceeb,
+    #dff6ff
+  );
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  padding: 40px;
+}
+
+.detail-container h1 {
+
+  font-size: 42px;
+
+  margin-bottom: 40px;
+
+  color: #1e293b;
+}
+
+.detail-card {
+
+  background: white;
+
+  width: 100%;
+
+  max-width: 600px;
+
+  border-radius: 24px;
+
+  padding: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 24px;
+
+  box-shadow:
+    0 10px 30px
+    rgba(0,0,0,0.1);
+}
+
+.detail-icone {
+
+  font-size: 120px;
+
+  color: #2563eb;
+}
+
+.detail-card h2 {
+
+  font-size: 36px;
+
+  color: #2563eb;
+}
+
+.descricao-detail {
+
+  font-size: 24px;
+
+  color: #475569;
+
+  text-transform: capitalize;
+}
+
+.detail-info {
+
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 20px;
+}
+
+.info-item {
+
+  background: #eff6ff;
+
+  padding: 20px;
+
+  border-radius: 18px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+  color: #2563eb;
+}
+
+.carregando-detail {
+
+  height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 20px;
+
+  font-size: 28px;
+}
+
+.icone-loading {
+
+  font-size: 80px;
+
+  animation:
+    girar 2s linear infinite;
+}
+
+@keyframes girar {
+
+  from {
+
+    transform: rotate(0deg);
+  }
+
+  to {
+
+    transform: rotate(360deg);
+  }
+}
+
+/* DARK MODE */
+
+body.dark .detail-container {
+
+  background: linear-gradient(
+    to bottom,
+    #0f172a,
+    #1e293b
+  );
+}
+
+body.dark .detail-container h1 {
+
+  color: white;
+}
+
+body.dark .detail-card {
+
+  background: rgba(15,23,42,0.95);
+
+  color: white;
+}
+
+body.dark .descricao-detail {
+
+  color: #cbd5e1;
+}
+
+body.dark .info-item {
+
+  background: #1e293b;
+
+  color: white;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 768px) {
+
+  .detail-info {
+
+    grid-template-columns: 1fr;
+  }
+
+  .detail-card {
+
+    padding: 30px;
+  }
+
+  .detail-card h2 {
+
+    font-size: 28px;
+  }
+}

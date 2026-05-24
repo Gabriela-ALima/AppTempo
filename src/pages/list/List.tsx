@@ -114,7 +114,7 @@ function List() {
                     <div className="card-botoes">
 
                       <Link
-                        to={`/detail/${item.cidade}`}
+                        to="/detail"
                         state={{
                           cidade:
                             item.cidade,
