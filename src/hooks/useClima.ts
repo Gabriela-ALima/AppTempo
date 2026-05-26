@@ -4,7 +4,7 @@ import {
 } from "react";
 
 import {
-  buscarClima,
+  buscarClimaCidade,
 } from "../services/api";
 
 import type {
@@ -42,7 +42,7 @@ function useClima(
         setCarregando(true);
 
         const dados =
-          await buscarClima(
+          await buscarClimaCidade(
             cidade
           );
 

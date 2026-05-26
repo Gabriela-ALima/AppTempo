@@ -1,73 +1,142 @@
-# React + TypeScript + Vite
+#  AppTempo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web desenvolvida em React + TypeScript para visualização de clima em tempo real utilizando WebSocket e consumo de APIs meteorológicas.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+#  Funcionalidades
 
-## React Compiler
+- Login de usuário
+- Dashboard climático
+- Clima em tempo real via WebSocket
+- Histórico de cidades pesquisadas
+- Página de detalhes do clima
+- Configurações do usuário
+- Tema claro/escuro
+- Rotas protegidas
+- Persistência com LocalStorage
+- Testes unitários com Vitest
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+#  Tecnologias Utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Vite
+- React Router DOM
+- WebSocket
+- Context API
+- React Icons
+- Vitest
+- Testing Library
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+#  Estrutura do Projeto
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+src/
+ ├── components/
+ ├── context/
+ ├── hooks/
+ ├── pages/
+ ├── routes/
+ ├── services/
+ ├── types/
+ ├── utils/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+#  Como Rodar o Projeto
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 1. Clonar o repositório
+
+```bash
+git clone <url-do-repositorio>
 ```
+
+---
+
+## 2. Entrar na pasta
+
+```bash
+cd AppTempo
+```
+
+---
+
+## 3. Instalar dependências
+
+```bash
+npm install
+```
+
+---
+
+## 4. Rodar o projeto
+
+```bash
+npm run dev
+```
+
+---
+
+## 5. Abrir no navegador
+
+```txt
+http://localhost:5173
+```
+
+---
+
+#  Como Rodar os Testes
+
+## Executar testes unitários
+
+```bash
+npm run test
+```
+
+---
+
+#  Testes Implementados
+
+- Renderização do Header
+- Renderização do Footer
+- Renderização do botão Entrar
+- Renderização do botão Remover
+- Renderização do Dashboard
+
+---
+
+#  Rotas Protegidas
+
+A aplicação utiliza Context API para controle de autenticação e proteção de rotas.
+
+Rotas protegidas:
+- `/dashboard`
+- `/list`
+- `/detail`
+- `/settings`
+
+---
+
+#  Tema Claro/Escuro
+
+O usuário pode alterar o tema da aplicação na página Settings.
+
+A preferência fica salva no LocalStorage.
+
+---
+
+#  WebSocket
+
+A aplicação utiliza WebSocket para atualização de clima em tempo real.
+
+---
+
+#  Desenvolvido por
+
+Gabriela Lima

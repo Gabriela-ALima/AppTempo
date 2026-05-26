@@ -1,4 +1,5 @@
 .register-container {
+
   min-height: 100vh;
 
   display: flex;
@@ -8,15 +9,20 @@
     #87ceeb,
     #dff6ff
   );
+
+  transition: 0.3s;
 }
 
 .register-imagem {
+
   flex: 1;
 
   display: flex;
+
   flex-direction: column;
 
   justify-content: center;
+
   align-items: center;
 
   color: white;
@@ -27,18 +33,21 @@
 }
 
 .icone-register {
+
   font-size: 180px;
 
   margin-bottom: 20px;
 }
 
 .register-imagem h1 {
+
   font-size: 64px;
 
   margin-bottom: 20px;
 }
 
 .register-imagem p {
+
   font-size: 24px;
 
   max-width: 400px;
@@ -47,22 +56,30 @@
 }
 
 .register-formulario {
+
   flex: 1;
 
   display: flex;
 
   justify-content: center;
+
   align-items: center;
 
   padding: 40px;
 }
 
 .register-card {
+
   width: 100%;
 
   max-width: 420px;
 
-  background: rgba(255,255,255,0.85);
+  background: rgba(
+    255,
+    255,
+    255,
+    0.85
+  );
 
   backdrop-filter: blur(10px);
 
@@ -70,10 +87,15 @@
 
   border-radius: 24px;
 
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  box-shadow:
+    0 10px 30px
+    rgba(0,0,0,0.1);
+
+  transition: 0.3s;
 }
 
 .register-card h2 {
+
   font-size: 36px;
 
   color: #2563eb;
@@ -81,7 +103,27 @@
   margin-bottom: 24px;
 }
 
+.mensagem-erro {
+
+  background: #fee2e2;
+
+  color: #dc2626;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  margin-bottom: 20px;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  font-weight: 500;
+}
+
 .register-card form {
+
   display: flex;
 
   flex-direction: column;
@@ -90,6 +132,7 @@
 }
 
 .register-card input {
+
   padding: 16px;
 
   border-radius: 12px;
@@ -99,9 +142,21 @@
   font-size: 16px;
 
   outline: none;
+
+  transition: 0.3s;
+}
+
+.register-card input:focus {
+
+  border-color: #60a5fa;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(96,165,250,0.2);
 }
 
 .register-card button {
+
   padding: 16px;
 
   border: none;
@@ -117,18 +172,118 @@
   font-weight: bold;
 
   cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.register-card button:hover {
+
+  background: #3b82f6;
 }
 
 .voltar-login {
+
   margin-top: 24px;
 
   text-align: center;
 }
 
+.voltar-login p {
+
+  margin-bottom: 8px;
+
+  color: #475569;
+}
+
 .voltar-login a {
+
   color: #2563eb;
 
   font-weight: bold;
 
   text-decoration: none;
+}
+
+.voltar-login a:hover {
+
+  text-decoration: underline;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 900px) {
+
+  .register-container {
+
+    flex-direction: column;
+  }
+
+  .register-imagem {
+
+    padding-top: 80px;
+  }
+
+  .icone-register {
+
+    font-size: 120px;
+  }
+
+  .register-imagem h1 {
+
+    font-size: 48px;
+  }
+
+  .register-imagem p {
+
+    font-size: 20px;
+  }
+
+  .register-card {
+
+    padding: 32px;
+  }
+}
+
+/* DARK MODE */
+
+body.dark .register-container {
+
+  background: linear-gradient(
+    to bottom,
+    #0f172a,
+    #1e293b
+  );
+}
+
+body.dark .register-card {
+
+  background: rgba(15,23,42,0.95);
+
+  color: white;
+}
+
+body.dark .register-card h2,
+body.dark .register-imagem h1,
+body.dark .register-imagem p {
+
+  color: white;
+}
+
+body.dark .register-card input {
+
+  background: #1e293b;
+
+  color: white;
+
+  border: 1px solid #334155;
+}
+
+body.dark .voltar-login p {
+
+  color: #cbd5e1;
+}
+
+body.dark .voltar-login a {
+
+  color: #60a5fa;
 }
