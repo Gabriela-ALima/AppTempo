@@ -87,7 +87,7 @@ function Dashboard() {
   const indiceHoje =
     clima.daily.time.findIndex(
       (dia) => {
-
+        
         const dataDia =
           new Date(
             `${dia}T00:00:00`
@@ -126,6 +126,7 @@ function Dashboard() {
     clima.daily.weathercode.slice(
       indiceHoje
     );
+
 
   return (
 
@@ -256,6 +257,7 @@ function Dashboard() {
           <div className="semana-container">
 
             {
+              
               diasFiltrados.map(
                 (
                   dia,
@@ -277,7 +279,8 @@ function Dashboard() {
                       <h3>
 
                         {
-                          new Date(dia)
+            
+                          new Date(dia+"T00:00:00")
                             .toLocaleDateString(
                               "pt-BR",
                               {
