@@ -1,25 +1,22 @@
-#  AppTempo
 
-Aplicação web desenvolvida em React + TypeScript para visualização de clima em tempo real utilizando WebSocket e consumo de APIs meteorológicas.
+# AppTempo 
 
----
+Aplicação web desenvolvida em React e TypeScript para consulta e visualização de informações meteorológicas. O projeto utiliza WebSocket para receber atualizações climáticas em tempo real.
 
-#  Funcionalidades
+## Funcionalidades
 
 - Login de usuário
 - Dashboard climático
-- Clima em tempo real via WebSocket
+- Atualização do clima em tempo real via WebSocket
 - Histórico de cidades pesquisadas
 - Página de detalhes do clima
 - Configurações do usuário
-- Tema claro/escuro
+- Tema claro e escuro
 - Rotas protegidas
-- Persistência com LocalStorage
+- Persistência de dados com LocalStorage
 - Testes unitários com Vitest
 
----
-
-#  Tecnologias Utilizadas
+## Tecnologias utilizadas
 
 - React
 - TypeScript
@@ -31,112 +28,135 @@ Aplicação web desenvolvida em React + TypeScript para visualização de clima 
 - Vitest
 - Testing Library
 
----
+## Estrutura do projeto
 
-#  Estrutura do Projeto
-
-```bash
-src/
- ├── components/
- ├── context/
- ├── hooks/
- ├── pages/
- ├── routes/
- ├── services/
- ├── types/
- ├── utils/
+```text
+AppTempo/
+├── server/
+│   └── server.js
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── pages/
+│   ├── routes/
+│   ├── services/
+│   ├── types/
+│   └── utils/
+├── package.json
+└── README.md
 ```
 
----
+## Como executar o projeto
 
-#  Como Rodar o Projeto
+Para executar a aplicação corretamente, é necessário iniciar o frontend e o servidor WebSocket. Cada um deve ser executado em um terminal separado.
 
-## 1. Clonar o repositório
+### 1. Clonar o repositório
 
 ```bash
 git clone <url-do-repositorio>
 ```
 
----
-
-## 2. Entrar na pasta
+### 2. Entrar na pasta do projeto
 
 ```bash
 cd AppTempo
 ```
 
----
-
-## 3. Instalar dependências
+### 3. Instalar as dependências
 
 ```bash
 npm install
 ```
 
----
+### 4. Iniciar o servidor WebSocket
 
-## 4. Rodar o projeto
+Abra um segundo terminal na pasta raiz do projeto.
+
+Entre na pasta `server`:
+
+```bash
+cd server
+```
+
+Execute o servidor WebSocket:
+
+```bash
+node server.js
+```
+
+Mantenha esse terminal aberto enquanto estiver utilizando a aplicação.
+
+### 5. Iniciar o frontend
+
+No primeiro terminal, ainda na pasta raiz do projeto, execute:
 
 ```bash
 npm run dev
 ```
 
----
+### 6. Acessar a aplicação
 
-## 5. Abrir no navegador
+Abra o navegador no endereço:
 
-```txt
+```text
 http://localhost:5173
 ```
 
----
+**Importante:** o servidor WebSocket e o frontend precisam estar em execução ao mesmo tempo para que as atualizações climáticas em tempo real funcionem corretamente.
 
-#  Como Rodar os Testes
+## Como executar os testes
 
-## Executar testes unitários
+Para executar os testes unitários, utilize:
 
 ```bash
 npm run test
 ```
 
----
+## Testes implementados
 
-#  Testes Implementados
+Os testes verificam a renderização dos seguintes componentes e páginas:
 
-- Renderização do Header
-- Renderização do Footer
-- Renderização do botão Entrar
-- Renderização do botão Remover
-- Renderização do Dashboard
+- Header
+- Footer
+- Botão Entrar
+- Botão Remover
+- Dashboard
 
----
+## Rotas protegidas
 
-#  Rotas Protegidas
-
-A aplicação utiliza Context API para controle de autenticação e proteção de rotas.
+A aplicação utiliza Context API para gerenciar a autenticação e proteger o acesso às páginas.
 
 Rotas protegidas:
+
 - `/dashboard`
 - `/list`
 - `/detail`
 - `/settings`
 
----
+O acesso a essas páginas depende do estado de autenticação do usuário.
 
-#  Tema Claro/Escuro
+## Tema claro e escuro
 
-O usuário pode alterar o tema da aplicação na página Settings.
+O usuário pode alternar entre os temas claro e escuro na página Settings.
 
-A preferência fica salva no LocalStorage.
+A preferência selecionada é armazenada no LocalStorage, permitindo que o tema seja mantido ao acessar a aplicação novamente.
 
----
+## Comunicação via WebSocket
 
-#  WebSocket
+O AppTempo utiliza WebSocket para receber atualizações climáticas em tempo real.
 
-A aplicação utiliza WebSocket para atualização de clima em tempo real.
+O servidor responsável pela comunicação está localizado na pasta `server` e deve ser iniciado separadamente do frontend.
 
----
+Para iniciar o servidor:
 
-#  Desenvolvido por
+```bash
+cd server
+node server.js
+```
+
+Com o servidor ativo, o frontend pode estabelecer a conexão WebSocket e receber as atualizações disponibilizadas.
+
+## Desenvolvido por
 
 Gabriela Lima
